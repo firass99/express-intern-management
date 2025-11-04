@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: intern-management-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+    networks:
+      - app-network
+
+volumes:
+  mongodb_data:
+    name: intern-management-mongodb-data
+
+networks:
+  app-network:
+    name: intern-management-network
+    driver: bridge
