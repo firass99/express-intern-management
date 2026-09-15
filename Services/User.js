@@ -1,6 +1,6 @@
 const express=require('express');
 const Users=require('../Models/USERS');
-
+/*users services*/
 const UserService={
     getProfileData:async(userID)=>{
         try{
